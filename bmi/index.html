@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI 健康計算機</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-indigo-50 text-gray-800 min-h-screen flex flex-col justify-between">
+
+    <div class="container mx-auto px-4 mt-6 max-w-md">
+        <a href="../index.html" class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800 transition">
+            &larr; 返回應用總覽
+        </a>
+    </div>
+
+    <main class="container mx-auto px-4 py-8 max-w-md flex-grow flex items-center justify-center">
+        <div class="bg-white w-full rounded-2xl shadow-xl p-6 md:p-8 border border-gray-100">
+            <h1 class="text-2xl font-bold text-center text-indigo-900 mb-6">BMI 健康計算機</h1>
+            
+            <div class="space-y-4">
+                <div>
+                    <label for="height" class="block text-sm font-semibold text-gray-700 mb-1">身高 (公分 cm)</label>
+                    <input type="number" id="height" placeholder="請輸入身高" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+                
+                <div>
+                    <label for="weight" class="block text-sm font-semibold text-gray-700 mb-1">體重 (公斤 kg)</label>
+                    <input type="number" id="weight" placeholder="請輸入體重" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                </div>
+
+                <button id="calcBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition duration-200 mt-2">
+                    開始計算
+                </button>
+            </div>
+
+            <div id="resultBox" class="mt-8 pt-6 border-t border-gray-100 hidden text-center">
+                <p class="text-gray-500 text-sm">您的 BMI 計算結果為</p>
+                <p id="bmiValue" class="text-4xl font-extrabold text-indigo-600 my-2">22.5</p>
+                <div id="bmiStatus" class="inline-block px-4 py-1.5 rounded-full text-sm font-bold bg-green-100 text-green-700">
+                    體重正常
+                </div>
+                <p id="bmiSuggest" class="text-gray-600 text-xs mt-3 leading-relaxed">
+                    太棒了，請繼續保持均衡飲食與規律運動！
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-4 text-xs text-gray-400">
+        <p>&copy; 2026 BMI健康計算機. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById('calcBtn').addEventListener('click', function() {
+            // 1. 取得使用者輸入的值
+            const heightInput = document.getElementById('height').value;
+            const weightInput = document.getElementById('weight').value;
+
+            // 2. 驗證是否有填寫欄位
+            if (!heightInput || !weightInput || heightInput <= 0 || weightInput <= 0) {
+                alert('請輸入正確的身高與體重數字喔！');
+                return;
+            }
+
+            // 3. 計算 BMI (公式: 體重 / 身高公尺的平方)
+            const heightInMeters = heightInput / 100;
+            const bmi = (weightInput / (heightInMeters * heightInMeters)).toFixed(1);
+
+            // 4. 根據世界衛生組織與台灣標準判斷肥胖程度
+            let status = '';
+            let statusClass = '';
+            let suggest = '';
+
+            if (bmi < 18.5) {
+                status = '體重過輕';
+                statusClass = 'bg-blue-100 text-blue-700';
+                suggest = '您的體重稍微偏輕囉！建議均衡攝取營養，並搭配適度運動來增肌。';
+            } else if (bmi >= 18.5 && bmi < 24) {
+                status = '體重正常';
+                statusClass = 'bg-green-100 text-green-700';
+                suggest = '非常棒！您的體重在最健康的標準範圍內，請繼續保持優良的生活習慣。';
+            } else if (bmi >= 24 && bmi < 27) {
+                status = '過重';
+                statusClass = 'bg-amber-100 text-amber-700';
+                suggest = '體重已經有點微胖囉。建議稍微控制飲食中的熱量，並增加每週的運動量。';
+            } else {
+                status = '肥胖';
+                statusClass = 'bg-red-100 text-red-700';
+                suggest = '目前的體重屬於肥胖範圍，可能會影響身體健康。建議諮詢營養師或進行飲食控管與規律減重。';
+            }
+
+            // 5. 將結果顯示在網頁上
+            document.getElementById('bmiValue').innerText = bmi;
+            document.getElementById('bmiStatus').innerText = status;
+            // 更新狀態標籤的顏色顏色
+            document.getElementById('bmiStatus').className = `inline-block px-4 py-1.5 rounded-full text-sm font-bold ${statusClass}`;
+            document.getElementById('bmiSuggest').innerText = suggest;
+
+            // 顯示結果區塊
+            document.getElementById('resultBox').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>

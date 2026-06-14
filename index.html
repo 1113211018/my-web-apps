@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的 Web Apps 應用總覽</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 自訂卡片 Hover 放大縮小與陰影微調效果 */
+        .app-card {
+            transition: all 0.3s ease;
+        }
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+    <header class="bg-indigo-600 text-white py-8 px-4 text-center shadow-md">
+        <h1 class="text-3xl md:text-4xl font-bold"> MyApps 應用總覽</h1>
+        <p class="text-indigo-100 mt-2 text-sm md:text-base">精選個人網頁前端實作作品集</p>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-12 max-w-6xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="app-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between p-6">
+                <div>
+                    <div class="text-xs font-semibold tracking-wide text-indigo-600 uppercase mb-1">實用工具類</div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">BMI 健康計算機</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        快速計算身體質量指數（BMI），即時評估體重是否在健康標準範圍，並給予對應的健康建議。
+                    </p>
+                </div>
+                <a href="./bmi/index.html" class="w-full text-center bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                    開啟頁面
+                </a>
+            </div>
+
+            <div class="app-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between p-6">
+                <div>
+                    <div class="text-xs font-semibold tracking-wide text-green-600 uppercase mb-1">互動遊戲類</div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">終極密碼：猜數字</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        經典的 1~100 猜數字互動遊戲。系統會隨機產生一個謎底，根據你的輸入給予「太高」或「太低」的提示。
+                    </p>
+                </div>
+                <a href="./guess-number/index.html" class="w-full text-center bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                    開始挑戰
+                </a>
+            </div>
+
+            <div class="app-card bg-white rounded-xl shadow-md overflow-hidden border border-gray-100 flex flex-col justify-between p-6">
+                <div>
+                    <div class="text-xs font-semibold tracking-wide text-amber-600 uppercase mb-1">數位學習與測驗類</div>
+                    <h2 class="text-xl font-bold text-gray-900 mb-2">英文單字互動測驗</h2>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                        精選核心英文單字選擇題，具備即時回饋功能，點選後立即顯示對錯，並於測驗結束後計算總分。
+                    </p>
+                </div>
+                <a href="./quiz/index.html" class="w-full text-center bg-amber-600 hover:bg-amber-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                    開始測驗
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-4 text-center text-xs border-t border-gray-700">
+        <p>&copy; 2026 網頁前端期末專題. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
